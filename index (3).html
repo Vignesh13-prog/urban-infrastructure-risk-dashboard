@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+<title>Urban Infrastructure Resilience AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" href="STYLE.CSS" />
+</head>
+<body>
+  <div class="page dark-mode" id="pageRoot">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-title">
+        <h1>Urban Infrastructure Resilience AI</h1>
+        <p>Proactive risk assessment for urban assets</p>
+      </div>
+    </header>
+
+    <!-- CONTROL PANEL -->
+    <section class="controls">
+      <div class="control-group">
+        <label for="cityInput">City</label>
+        <input id="cityInput" type="text" placeholder="Enter city name" />
+      </div>
+
+      <div class="control-group">
+        <label for="typeSelect">Infrastructure type</label>
+        <select id="typeSelect">
+          <option>Bridge</option>
+          <option>Road</option>
+          <option>Tunnel</option>
+        </select>
+      </div>
+
+      <button class="primary-btn" type="button">
+        🤖 Analyze Infrastructure
+      </button>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- DATA INPUT FORM -->
+      <section class="card data-input">
+        <h2>Data Input</h2>
+
+        <form class="data-form">
+          <div class="field">
+            <label for="assetType">Infrastructure type</label>
+            <select id="assetType" name="assetType">
+              <option value="road">Road</option>
+              <option value="bridge">Bridge</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="assetAge">Age of asset (years)</label>
+            <input
+              type="number"
+              id="assetAge"
+              name="assetAge"
+              min="0"
+              placeholder="e.g., 25"
+            />
+          </div>
+
+          <div class="field">
+            <label for="usageLevel">Usage level</label>
+            <select id="usageLevel" name="usageLevel">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Flood prone?</label>
+            <div class="inline-options">
+              <label><input type="radio" name="floodProne" value="yes" /> Yes</label>
+              <label><input type="radio" name="floodProne" value="no" /> No</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tempRange">Temperature range (°C)</label>
+            <input
+              type="text"
+              id="tempRange"
+              name="tempRange"
+              placeholder="e.g., 10 – 45"
+            />
+          </div>
+
+          <div class="field">
+            <label for="rainLevel">Rainfall (mm)</label>
+            <input
+              type="number"
+              id="rainLevel"
+              name="rainLevel"
+              min="0"
+              placeholder="e.g., 250"
+            />
+          </div>
+        </form>
+      </section>
+
+      <!-- KPI CARDS -->
+      <section class="kpi-row">
+        <article class="kpi-card kpi-risk">
+          <div class="kpi-label">Risk Level</div>
+          <div class="kpi-value">High</div>
+          <div class="kpi-status-dot risk-high-dot"></div>
+        </article>
+
+        <article class="kpi-card kpi-score">
+          <div class="kpi-label">Risk Score</div>
+          <div class="kpi-value">78%</div>
+          <p class="kpi-note">Simulated AI risk score</p>
+        </article>
+
+        <article class="kpi-card kpi-status">
+          <div class="kpi-label">Status</div>
+          <div class="kpi-value status-warning">Action Required</div>
+          <p class="kpi-note">Inspect within 7 days</p>
+        </article>
+      </section>
+
+      <!-- MAIN TWO-COLUMN SECTION -->
+      <section class="main-grid">
+        <!-- Map panel -->
+        <section class="panel">
+          <header class="panel-header">
+            <div class="panel-title">
+              <span class="icon">📍</span>
+              <h2>Map View</h2>
+            </div>
+            <p class="panel-subtitle">Approximate asset location</p>
+          </header>
+          <div class="panel-body map-body">
+            <label for="mapRegion">Map area</label>
+            <select id="mapRegion">
+              <option value="local">Puducherry and surroundings</option>
+              <option value="state">Tamil Nadu</option>
+            </select>
+            <label for="bridgeSelect">Puducherry bridges</label>
+            <select id="bridgeSelect"><option value="">Choose a bridge</option></select>
+            <form id="placeForm">
+              <label for="placeSearch">Search for a place</label>
+              <input id="placeSearch" type="search" list="placeNames" placeholder="Bridge or locality name" required>
+              <datalist id="placeNames"></datalist>
+              <button type="submit">Find on map</button>
+            </form>
+            <div id="placeStatus" role="status"></div>
+            <div id="map" style="min-height:260px">
+              <iframe id="regionMap" title="Puducherry and surroundings" style="width:100%;height:100%;min-height:260px;border:0"></iframe>
+            </div>
+            <a id="fullMap" target="_blank" rel="noopener">Open larger map</a>
+          </div>
+        </section>
+
+        <!-- AI Recommendation + Chatbot -->
+        <section class="panel">
+          <header class="panel-header">
+            <div class="panel-title">
+              <span class="icon">🤖</span>
+              <h2>AI Recommendations</h2>
+            </div>
+            <p class="panel-subtitle">Explainable insights & actions</p>
+          </header>
+          <div class="panel-body ai-column">
+            <div>
+              <div class="explain-block">
+                <h3>Why risk is high</h3>
+                <ul>
+                  <li>Traffic load has exceeded design capacity on 18 of the last 30 days.</li>
+                  <li>Recent heavy rainfall events increased structural stress and corrosion risk.</li>
+                  <li>Vibration patterns show a rising trend compared to baseline measurements.</li>
+                </ul>
+              </div>
+
+              <div class="explain-block">
+                <h3>Recommended maintenance actions</h3>
+                <ol>
+                  <li>Schedule a detailed structural inspection within the next 7 days.</li>
+                  <li>Introduce temporary load restrictions during peak traffic hours.</li>
+                  <li>Install additional sensors at mid‑span to track vibration and displacement.</li>
+                </ol>
+              </div>
+
+              <button class="secondary-btn" type="button">
+                📄 Export maintenance summary (mock)
+              </button>
+            </div>
+
+            <!-- Chatbot block -->
+            <div class="chatbot">
+              <div class="chatbot-header">
+                <span>💬</span>
+                <strong>Resilience Assistant</strong>
+              </div>
+              <div class="chat-window" id="chatWindow">
+                <div class="chat-msg bot">
+                  Bot: Ask me why this asset is risky or how to reduce risk.
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input
+                  type="text"
+                  id="chatInput"
+                  placeholder="Type your question about this infrastructure..."
+                />
+                <button type="button" id="chatSend">Send</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+<script>
+const API_BASE_URL = "http://127.0.0.1:8001/api";
+let currentAssessment = null;
+
+const analyzeButton = document.querySelector(".primary-btn");
+const cityInput = document.getElementById("cityInput");
+const assetTypeInput = document.getElementById("assetType");
+const typeSelect = document.getElementById("typeSelect");
+const chatInput = document.getElementById("chatInput");
+const chatWindow = document.getElementById("chatWindow");
+
+// Match both selectors to the value used for assessment.
+assetTypeInput.add(new Option("Tunnel", "tunnel"));
+typeSelect.value = assetTypeInput.selectedOptions[0].text;
+typeSelect.addEventListener("change", () => {
+  assetTypeInput.value = typeSelect.value.toLowerCase();
+});
+assetTypeInput.addEventListener("change", () => {
+  typeSelect.value = assetTypeInput.selectedOptions[0].text;
+});
+
+function replaceList(list, items, emptyMessage) {
+  list.replaceChildren();
+  const values = items.length ? items : [emptyMessage];
+  for (const value of values) {
+    const li = document.createElement("li");
+    li.textContent = value;
+    list.appendChild(li);
+  }
+}
+
+async function postJson(path, body) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || result.error || `Request failed (${response.status})`);
+  }
+  return result;
+}
+
+analyzeButton.addEventListener("click", async () => {
+  const city = cityInput.value.trim();
+  const floodChoice = document.querySelector('input[name="floodProne"]:checked');
+  const data = {
+    city,
+    assetType: assetTypeInput.value,
+    assetAge: Number(document.getElementById("assetAge").value) || 0,
+    usageLevel: document.getElementById("usageLevel").value,
+    floodProne: floodChoice ? floodChoice.value : "no",
+    tempRange: document.getElementById("tempRange").value,
+    rainLevel: Number(document.getElementById("rainLevel").value) || 0
+  };
+
+  analyzeButton.disabled = true;
+  analyzeButton.textContent = "Analyzing...";
+  try {
+    const result = await postJson("/assess-risk", data);
+    const assessment = result.assessment;
+    currentAssessment = {
+      riskScore: assessment.riskScore,
+      riskLevel: assessment.riskLevel,
+      assetType: data.assetType,
+      city
+    };
+
+    document.querySelector(".kpi-risk .kpi-value").textContent = assessment.riskLevel;
+    document.querySelector(".kpi-score .kpi-value").textContent = `${assessment.riskScore}%`;
+    document.querySelector(".kpi-status .kpi-value").textContent = assessment.status.label;
+    document.querySelector(".kpi-status .kpi-note").textContent = assessment.status.note;
+    document.querySelector(".explain-block h3").textContent = `Why risk is ${assessment.riskLevel.toLowerCase()}`;
+
+    const explanationItems = (result.explanations || []).flatMap(group => group.items || []);
+    replaceList(document.querySelector(".explain-block ul"), explanationItems, "No specific risk drivers were identified.");
+    const recommendationItems = (result.recommendations || []).map(item => `${item.action} (${item.timeline}): ${item.description}`);
+    replaceList(document.querySelector(".explain-block ol"), recommendationItems, "Continue routine monitoring and maintenance.");
+  } catch (error) {
+    console.error("Risk assessment failed:", error);
+    alert(`Could not complete the risk assessment: ${error.message}`);
+  } finally {
+    analyzeButton.disabled = false;
+    analyzeButton.textContent = "🤖 Analyze Infrastructure";
+  }
+});
+
+async function sendChatMessage() {
+  const message = chatInput.value.trim();
+  if (!message) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "chat-msg user";
+  userMessage.textContent = `You: ${message}`;
+  chatWindow.appendChild(userMessage);
+  chatInput.value = "";
+
+  try {
+    const result = await postJson("/chat", { message, context: currentAssessment });
+    const botMessage = document.createElement("div");
+    botMessage.className = "chat-msg bot";
+    botMessage.textContent = `Bot: ${result.message}`;
+    chatWindow.appendChild(botMessage);
+  } catch (error) {
+    const botMessage = document.createElement("div");
+    botMessage.className = "chat-msg bot";
+    botMessage.textContent = `Bot: ${error.message}`;
+    chatWindow.appendChild(botMessage);
+  }
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+document.getElementById("chatSend").addEventListener("click", sendChatMessage);
+chatInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") sendChatMessage();
+});
+
+const regions = {
+  local: { bounds: "79.40,11.62,80.02,12.24", center: "11.942,79.808", zoom: 10 },
+  state: { bounds: "76.15,8.02,80.40,13.58", center: "10.80,78.28", zoom: 7 }
+};
+const mapRegion = document.getElementById("mapRegion");
+const searchBox = document.getElementById("placeSearch");
+const placeStatus = document.getElementById("placeStatus");
+// Approximate town and neighbourhood centres. Aliases are also searchable.
+const bridges = [
+  ["Chunnambar Bridge (Nonankuppam)", 11.875, 79.797, "Nonankuppam Bridge", "Chunnambaru"],
+  ["Ariyankuppam River Bridge (Murungapakkam)", 11.898, 79.804, "Murungapakkam Bridge"],
+  ["Arumparthapuram Railway Overbridge", 11.926, 79.774, "Arumbarthapuram Flyover"],
+  ["Sankarabarani River Bridge (Ariyapalayam)", 11.92, 79.737, "Sankaraparani", "Ariyapalayam Bridge"]
+];
+const bridgeSelect = document.getElementById("bridgeSelect");
+for (const [name] of bridges) bridgeSelect.add(new Option(name, name));
+bridgeSelect.addEventListener("change", () => {
+  if (!bridgeSelect.value) return showRegion();
+  searchBox.value = bridgeSelect.value;
+  findPlace();
+});
+const places = [
+  ...bridges,
+  ["Puducherry", 11.942, 79.808, "Pondicherry", "Pondy"],
+  ["Lawspet", 11.971, 79.814, "Lawspettai"],
+  ["Villianur", 11.914, 79.757, "Villianour", "Villiyanur"],
+  ["Ariyankuppam", 11.885, 79.805],
+  ["Bahour", 11.806, 79.742, "Bahur"],
+  ["Thirubuvanai", 11.927, 79.646, "Thirubhuvanai"],
+  ["Madagadipet", 11.922, 79.634, "Madagadipattu"],
+  ["Thirukkanur", 12.031, 79.627, "Thirukannur"],
+  ["Kalapet", 12.032, 79.865, "Kalapettai"],
+  ["Muthialpet", 11.956, 79.834, "Muthialpettai"],
+  ["White Town", 11.932, 79.834],
+  ["Mudaliarpet", 11.913, 79.822],
+  ["Oulgaret", 11.95, 79.779, "Ozhukarai"],
+  ["Auroville", 12.006, 79.811],
+  ["Cuddalore", 11.748, 79.772],
+  ["Viluppuram", 11.94, 79.486, "Villupuram"]
+];
+function normalise(name) {
+  return name.toLowerCase().replace(/[\s-]+/g, "");
+}
+for (const [name] of places) {
+  document.getElementById("placeNames").appendChild(new Option(name, name));
+}
+function moveMap(title, bounds, center, zoom, pin) {
+  const params = new URLSearchParams({ bbox: bounds, layer: "mapnik" });
+  if (pin) params.set("marker", center);
+  const frame = document.getElementById("regionMap");
+  frame.title = title;
+  frame.src = "https://www.openstreetmap.org/export/embed.html?" + params;
+  document.getElementById("fullMap").href =
+    "https://www.openstreetmap.org/#map=" + zoom + "/" + center.replace(",", "/");
+}
+function showRegion() {
+  const region = regions[mapRegion.value];
+  searchBox.value = "";
+  bridgeSelect.value = "";
+  placeStatus.textContent = "";
+  moveMap(mapRegion.selectedOptions[0].text, region.bounds, region.center, region.zoom, mapRegion.value === "local");
+}
+function findPlace() {
+  const query = normalise(searchBox.value);
+  const exact = places.find(([name]) => normalise(name) === query);
+  const matches = exact ? [exact] : places.filter(([name, lat, lon, ...aliases]) =>
+    [name, ...aliases].some(label => normalise(label).includes(query)));
+  if (!query || matches.length !== 1) {
+    placeStatus.textContent = matches.length && query
+      ? "Choose a place: " + matches.map(place => place[0]).join(", ")
+      : "Choose a place from the suggestions.";
+    return;
+  }
+  const [name, lat, lon] = matches[0];
+  searchBox.value = name;
+  bridgeSelect.value = bridges.includes(matches[0]) ? name : "";
+  mapRegion.value = "local";
+  moveMap(name, [lon-0.018, lat-0.012, lon+0.018, lat+0.012].join(","), [lat, lon].join(","), 15, !bridgeSelect.value);
+  placeStatus.textContent = (bridgeSelect.value ? "Approximate bridge area: " : "Showing ") + name;
+}
+document.getElementById("placeForm").addEventListener("submit", event => {
+  event.preventDefault();
+  findPlace();
+});
+searchBox.addEventListener("input", () => {
+  if (places.some(([name]) => name === searchBox.value)) findPlace();
+});
+mapRegion.addEventListener("change", showRegion);
+showRegion();
+</script>
+</body>
+</html>
